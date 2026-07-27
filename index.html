@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi amor Melanie ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="fade-overlay" id="fade"></div>
+
+  <!-- Videos superpuestos (abajo; canvas quita el fondo verde) -->
+  <div id="video-stage" aria-hidden="true">
+    <canvas id="vid-canvas" class="couple-vid-canvas"></canvas>
+    <video id="vid-portada" class="couple-vid-src" src="Portada.mp4?v=green" muted playsinline loop preload="auto"></video>
+    <video id="vid-sorpresa" class="couple-vid-src" src="Sorpresa.mp4?v=green" muted playsinline preload="auto"></video>
+    <video id="vid-flotando" class="couple-vid-src" src="Flotando.mp4?v=green" muted playsinline loop preload="auto"></video>
+  </div>
+
+  <!-- ======================== -->
+<!-- ESCENA 1 : PORTADA       -->
+<!-- ======================== -->
+<section class="scene active" id="scene-portada">
+  <div class="floating-hearts" id="hearts-portada"></div>
+  <div class="stars-bg"></div>
+
+  <div class="content-center">
+    <h1 class="titulo-principal">Para mi amor<br>Melaniesita</h1>
+
+    <div class="gift-container" id="gift" role="button" tabindex="0">
+      <div class="heart-gift">
+        <div class="ring"></div>
+      </div>
+      <p class="gift-hint">❤️</p>
+    </div>
+  </div>
+</section>
+
+  <!-- ESCENA 2 : APERTURA -->
+  <section class="scene" id="scene-apertura">
+    <div class="couple flying" id="couple-fly">
+      <div class="person boy">
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="arm arm-left"></div>
+        <div class="arm arm-right"></div>
+        <div class="leg leg-left"></div>
+        <div class="leg leg-right"></div>
+      </div>
+      <div class="hands-joined"></div>
+      <div class="person girl">
+        <div class="head"><div class="hair"></div></div>
+        <div class="body"></div>
+        <div class="arm arm-left"></div>
+        <div class="arm arm-right"></div>
+        <div class="leg leg-left"></div>
+        <div class="leg leg-right"></div>
+      </div>
+    </div>
+    <p class="mensaje-abre" id="mensaje-abre">Juntos hacia las estrellas...</p>
+  </section>
+
+  <!-- ESCENA 3 : GALAXIA + MELANIE -->
+  <section class="scene" id="scene-galaxia">
+    <canvas id="canvas-stars"></canvas>
+    <div class="approaching-star" id="approaching-star">
+      <div class="star-core"></div>
+      <div class="star-glow"></div>
+      <div class="star-name">MELANIE</div>
+    </div>
+    <p class="warp-text" id="warp-text"></p>
+    <p class="hint-click" id="hint-nombre">✨</p>
+  </section>
+
+  <!-- ESCENA 4 : MENSAJE -->
+  <section class="scene" id="scene-mensaje">
+    <canvas id="canvas-mensaje"></canvas>
+    <div class="stars-bg"></div>
+    <div class="mensaje-espacio" id="carta">
+      <p class="linea" data-delay="0">Desde el día que te conocí</p>
+      <p class="linea" data-delay="1">supe que mi vida ya no me pertenecía.</p>
+      <p class="linea destacada" data-delay="2">Diez años juntos…</p>
+      <p class="linea" data-delay="3">Eres mi razon, mi fuerza y mi seguridad.</p>
+      <p class="linea" data-delay="4">Todo lo que hemos vivido juntos es lo que mas aprecio.</p>
+      <p class="linea firma" data-delay="5">Con todo mi corazón, Erick ❤️</p>
+      <button class="btn-espacio" id="btn-continuar">Juntos Hasta el final→</button>
+    </div>
+  </section>
+
+  <!-- ESCENA 5 : ESTRELLA ERICK -->
+  <section class="scene" id="scene-erick">
+    <canvas id="canvas-erick"></canvas>
+    <div class="approaching-star erick-star" id="erick-star">
+      <div class="star-core erick-core"></div>
+      <div class="star-glow erick-glow"></div>
+      <div class="star-name erick-name">Erick</div>
+    </div>
+    <p class="warp-text" id="erick-text"></p>
+    <p class="hint-click" id="hint-erick"> 💥</p>
+  </section>
+
+  <!-- ESCENA 6 : EXPLOSIÓN -->
+  <section class="scene" id="scene-explosion">
+    <canvas id="canvas-explosion"></canvas>
+    <div class="shake-screen" id="shake-screen"></div>
+  </section>
+
+  <!-- ESCENA 7 : ABRAZO + TE AMO -->
+  <section class="scene" id="scene-final">
+    <canvas id="canvas-final"></canvas>
+    <div class="stars-bg"></div>
+
+    <div class="couple hug" id="couple-hug">
+      <div class="person boy">
+        <div class="head"></div>
+        <div class="body"></div>
+      </div>
+      <div class="person girl">
+        <div class="head"><div class="hair"></div></div>
+        <div class="body"></div>
+      </div>
+    </div>
+
+    <div class="mensaje-espacio" id="mensaje-final-box">
+      <p class="linea" data-delay="0">Me ayudas, me haces feliz</p>
+      <p class="linea" data-delay="1">y siempre estás para mí.</p>
+      <p class="linea" data-delay="2">Eres la persona más maravillosa que conozco,</p>
+      <p class="linea destacada" data-delay="3">eres mi primer y último TODO</p>
+      <p class="te-amo" id="te-amo">TE AMO</p>
+      <button class="btn-espacio" id="btn-reiniciar">Continuar✨</button>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
