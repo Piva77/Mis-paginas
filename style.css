@@ -1,0 +1,638 @@
+/* =========================================================
+   CARTA MELANIE - ESTILOS COMPLETOS (con parejita)
+   ========================================================= */
+
+:root {
+  --rojo: #e63946;
+  --rojo-oscuro: #9d0208;
+  --rosa: #ff6b6b;
+  --rosa-claro: #ffb3c1;
+  --dorado: #ffd166;
+  --blanco: #fff8f0;
+  --noche: #05050f;
+  --piel: #f5c6a5;
+  --pelo-el: #2c1a0e;
+  --pelo-ella: #1a0f0a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--noche);
+  font-family: 'Montserrat', sans-serif;
+  color: var(--blanco);
+}
+
+/* ========== ESCENAS ========== */
+.scene {
+  position: absolute; inset: 0;
+  opacity: 0; pointer-events: none;
+  transition: opacity 1.1s ease;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.scene.active {
+  opacity: 1; pointer-events: all; z-index: 10;
+}
+
+.fade-overlay {
+  position: fixed; inset: 0;
+  background: #000; opacity: 0;
+  pointer-events: none; z-index: 100;
+  transition: opacity 0.7s ease;
+}
+.fade-overlay.active { opacity: 1; }
+
+.content-center {
+  position: relative; z-index: 5;
+  display: flex; flex-direction: column;
+  align-items: center; text-align: center;
+  /* Deja hueco inferior para el video de la pareja */
+  padding-bottom: min(28vh, 240px);
+  margin-top: -6vh;
+}
+
+/* ========== FONDO ESTRELLAS ========== */
+.stars-bg {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 40px 70px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1.5px 1.5px at 90px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1px 1px at 160px 120px, #fff, transparent);
+  background-size: 200px 200px;
+  animation: twinkle 5s ease-in-out infinite alternate;
+  opacity: 0.55; pointer-events: none;
+}
+@keyframes twinkle {
+  0% { opacity: 0.35; } 100% { opacity: 0.7; }
+}
+
+/* ========== PORTADA ========== */
+#scene-portada {
+  background: radial-gradient(ellipse at center, #2b0a0e 0%, #05050f 70%);
+}
+
+.titulo-principal {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.6rem, 7vw, 4.8rem);
+  color: var(--rosa-claro);
+  text-shadow: 0 0 20px rgba(255,80,80,0.8), 0 0 40px rgba(255,50,50,0.4);
+  margin-bottom: 1.5rem;
+  line-height: 1.15;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%,100% { text-shadow: 0 0 20px rgba(255,80,80,0.8), 0 0 40px rgba(255,50,50,0.4); }
+  50% { text-shadow: 0 0 30px rgba(255,100,100,1), 0 0 60px rgba(255,50,50,0.6); }
+}
+
+/* Corazones flotantes */
+.floating-hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.heart-float {
+  position: absolute; font-size: 1.3rem; opacity: 0.65;
+  animation: floatUp linear infinite;
+  filter: drop-shadow(0 0 8px rgba(255,100,100,0.55));
+}
+@keyframes floatUp {
+  0%   { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.7; }
+  100% { transform: translateY(-10vh) rotate(360deg) scale(1.15); opacity: 0; }
+}
+
+/* ========== PAREJITA STICK / PIXEL ========== */
+.couple {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  margin: 1rem 0 1.8rem;
+  position: relative;
+  height: 90px;
+}
+
+.person {
+  position: relative;
+  width: 36px;
+  height: 80px;
+}
+
+/* Cabeza */
+.person .head {
+  width: 22px; height: 22px;
+  background: var(--piel);
+  border-radius: 50%;
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+/* Pelo de ella */
+.person.girl .hair {
+  position: absolute;
+  width: 28px; height: 18px;
+  background: var(--pelo-ella);
+  border-radius: 14px 14px 4px 4px;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.person.girl .hair::after {
+  content: '';
+  position: absolute;
+  width: 10px; height: 22px;
+  background: var(--pelo-ella);
+  border-radius: 0 0 8px 8px;
+  top: 10px; right: -2px;
+}
+
+/* Cuerpo */
+.person .body {
+  width: 16px; height: 28px;
+  background: #222;
+  position: absolute;
+  top: 20px; left: 50%;
+  transform: translateX(-50%);
+  border-radius: 4px 4px 2px 2px;
+}
+.person.girl .body {
+  background: #c9184a;
+  border-radius: 4px 4px 8px 8px;
+  height: 30px;
+}
+
+/* Brazos */
+.person .arm {
+  width: 4px; height: 20px;
+  background: var(--piel);
+  position: absolute;
+  top: 22px;
+  border-radius: 2px;
+}
+.person .arm-left { left: 2px; transform: rotate(15deg); }
+.person .arm-right { right: 2px; transform: rotate(-15deg); }
+
+/* Piernas */
+.person .leg {
+  width: 5px; height: 22px;
+  background: #1a1a1a;
+  position: absolute;
+  top: 46px;
+  border-radius: 0 0 3px 3px;
+}
+.person .leg-left { left: 8px; }
+.person .leg-right { right: 8px; }
+.person.girl .leg { background: #1a1a1a; }
+
+/* Manos juntas (corazón chiquito entre ellos) */
+.hands-joined {
+  width: 14px; height: 12px;
+  position: relative;
+  top: -28px;
+  z-index: 5;
+}
+.hands-joined::before,
+.hands-joined::after {
+  content: '';
+  position: absolute;
+  width: 8px; height: 12px;
+  background: var(--piel);
+  border-radius: 8px 8px 0 0;
+}
+.hands-joined::before {
+  left: 0;
+  transform: rotate(-20deg);
+  transform-origin: bottom right;
+}
+.hands-joined::after {
+  right: 0;
+  transform: rotate(20deg);
+  transform-origin: bottom left;
+}
+
+/* ========== CORAZÓN CON ANILLO ========== */
+.gift-container {
+  position: relative; z-index: 5;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gift-container:hover { transform: scale(1.08); }
+.gift-container:active { transform: scale(0.95); }
+
+.heart-gift {
+  width: 110px; height: 100px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  filter: drop-shadow(0 8px 20px rgba(230,57,70,0.5));
+}
+.heart-gift::before,
+.heart-gift::after {
+  content: '';
+  position: absolute;
+  width: 56px; height: 85px;
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  border-radius: 56px 56px 0 0;
+  top: 0;
+}
+.heart-gift::before {
+  left: 55px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+.heart-gift::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+/* Anillo dentro del corazón */
+.ring {
+  position: absolute;
+  width: 28px; height: 18px;
+  border: 3px solid var(--dorado);
+  border-radius: 50%;
+  z-index: 3;
+  top: 38%;
+  box-shadow: 0 0 10px rgba(255,209,102,0.6);
+}
+.ring::after {
+  content: '';
+  position: absolute;
+  width: 8px; height: 8px;
+  background: var(--dorado);
+  border-radius: 50%;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 6px var(--dorado);
+}
+
+.gift-hint {
+  margin-top: 1.4rem;
+  font-size: 0.95rem;
+  color: var(--rosa-claro);
+  opacity: 0.85;
+  letter-spacing: 1px;
+  animation: bounceHint 2s ease-in-out infinite;
+}
+@keyframes bounceHint {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ========== ESCENA APERTURA (vuelan) ========== */
+#scene-apertura {
+  background: radial-gradient(circle at center, #3a0a12 0%, #05050f 80%);
+}
+
+.couple.flying {
+  animation: flyUp 2.2s ease-in forwards;
+  margin-bottom: 2rem;
+}
+@keyframes flyUp {
+  0%   { transform: translateY(0) scale(1); opacity: 1; }
+  40%  { transform: translateY(-40px) scale(1.05); }
+  100% { transform: translateY(-180px) scale(0.6); opacity: 0.3; }
+}
+
+.mensaje-abre {
+  position: absolute;
+  bottom: min(38%, 42vh);
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.1rem;
+  color: var(--dorado);
+  opacity: 0;
+  transition: opacity 1s ease 0.6s;
+  z-index: 20;
+  padding: 0 1rem;
+  text-align: center;
+}
+.mensaje-abre.show { opacity: 1; }
+
+/* ========== GALAXIA ========== */
+#scene-galaxia { background: #000; }
+#canvas-stars {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; display: block;
+}
+
+.approaching-star {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) scale(0.05);
+  opacity: 0; z-index: 20;
+  pointer-events: none;
+}
+.approaching-star.visible { pointer-events: all; cursor: pointer; }
+
+.approaching-star .star-core {
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%,
+    #fff5f5 0%, #ff6b6b 18%, #e63946 45%, #9d0208 75%, #5c0000 100%);
+  box-shadow: 0 0 30px #ff2e4d, 0 0 60px #e63946, 0 0 100px rgba(230,57,70,0.7), 0 0 150px rgba(157,2,8,0.4);
+  animation: starPulseRed 2.8s ease-in-out infinite;
+}
+.approaching-star .star-glow {
+  position: absolute; top: 50%; left: 50%;
+  width: 280px; height: 280px;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,46,77,0.35) 0%, transparent 70%);
+  animation: starRingRed 3.2s linear infinite;
+}
+.approaching-star .star-name {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.8rem;
+  color: #1a0000;
+  text-shadow: 0 0 12px rgba(255,255,255,0.45);
+  white-space: nowrap; z-index: 2;
+  opacity: 0; transition: opacity 0.8s ease;
+}
+.approaching-star.arrived .star-name { opacity: 1; }
+
+@keyframes starPulseRed {
+  0%,100% { transform: scale(1); box-shadow: 0 0 30px #ff2e4d, 0 0 60px #e63946, 0 0 100px rgba(230,57,70,0.7), 0 0 150px rgba(157,2,8,0.4); }
+  50% { transform: scale(1.06); box-shadow: 0 0 45px #ff2e4d, 0 0 90px #e63946, 0 0 140px rgba(230,57,70,0.85), 0 0 200px rgba(157,2,8,0.55); }
+}
+@keyframes starRingRed {
+  0% { transform: translate(-50%,-50%) scale(1); opacity: 0.55; }
+  100% { transform: translate(-50%,-50%) scale(1.45); opacity: 0; }
+}
+
+.warp-text {
+  position: absolute; z-index: 15;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 3.2vw, 1.6rem);
+  color: var(--rosa-claro);
+  text-shadow: 0 0 15px rgba(255,100,150,0.8);
+  opacity: 0; transition: opacity 0.9s ease;
+  text-align: center; padding: 0 20px; pointer-events: none;
+}
+.warp-text.show { opacity: 1; }
+
+.hint-click {
+  position: absolute; bottom: min(36%, 38vh); z-index: 25;
+  font-size: 1rem; color: var(--rosa-claro);
+  letter-spacing: 2px; opacity: 0;
+  transition: opacity 0.8s ease;
+  animation: fadeInOut 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.hint-click.show { opacity: 0.9; }
+@keyframes fadeInOut {
+  0%,100% { opacity: 0.4; } 50% { opacity: 1; }
+}
+
+/* Mini pareja volando en el espacio */
+.couple.mini-fly {
+  position: absolute;
+  z-index: 12;
+  opacity: 0.7;
+  transform: scale(0.55);
+  pointer-events: none;
+  transition: left 0.1s linear, top 0.1s linear;
+}
+
+/* ========== MENSAJE ESPACIO ========== */
+#scene-mensaje, #scene-final { background: #000; }
+
+#canvas-mensaje, #canvas-final {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; display: block; z-index: 1;
+}
+
+.mensaje-espacio {
+  position: relative; z-index: 10;
+  max-width: 700px; width: 90%;
+  text-align: center;
+  opacity: 0; transition: opacity 1.2s ease;
+  /* Espacio para el video inferior */
+  padding-bottom: min(24vh, 180px);
+  margin-top: -4vh;
+}
+.mensaje-espacio.show { opacity: 1; }
+
+.mensaje-espacio .linea {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: #f8e0e8;
+  line-height: 1.6; margin-bottom: 0.85rem;
+  opacity: 0; transform: translateY(18px);
+  text-shadow: 0 0 18px rgba(255,120,140,0.45), 0 0 4px rgba(0,0,0,0.8);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.mensaje-espacio.show .linea {
+  opacity: 1; transform: translateY(0);
+}
+.mensaje-espacio.show .linea[data-delay="0"] { transition-delay: 0.15s; }
+.mensaje-espacio.show .linea[data-delay="1"] { transition-delay: 0.55s; }
+.mensaje-espacio.show .linea[data-delay="2"] { transition-delay: 1.0s; }
+.mensaje-espacio.show .linea[data-delay="3"] { transition-delay: 1.45s; }
+.mensaje-espacio.show .linea[data-delay="4"] { transition-delay: 1.9s; }
+.mensaje-espacio.show .linea[data-delay="5"] { transition-delay: 2.4s; }
+
+.mensaje-espacio .linea.destacada {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.8rem, 4.8vw, 2.7rem);
+  color: var(--rosa-claro);
+  text-shadow: 0 0 25px rgba(255,100,130,0.7), 0 0 50px rgba(230,57,70,0.35);
+  margin: 1rem 0 1.2rem;
+}
+.mensaje-espacio .linea.firma {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(1.4rem, 3.8vw, 1.9rem);
+  color: var(--dorado);
+  margin-top: 1.4rem;
+  text-shadow: 0 0 20px rgba(255,209,102,0.5);
+}
+
+/* TE AMO grande */
+.te-amo {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3.5rem, 12vw, 6.5rem);
+  color: #fff;
+  text-shadow:
+    0 0 20px #ff2e4d,
+    0 0 40px #e63946,
+    0 0 80px rgba(230,57,70,0.6);
+  margin: 1.5rem 0 0.5rem;
+  opacity: 0;
+  transform: scale(0.3);
+  transition: all 1.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mensaje-espacio.show .te-amo {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 2.8s;
+}
+
+.btn-espacio {
+  margin: 2.2rem auto 0;
+  display: inline-block;
+  padding: 0.7rem 1.9rem;
+  background: transparent;
+  border: 1px solid rgba(255,107,107,0.55);
+  border-radius: 50px;
+  color: var(--rosa-claro);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem; font-weight: 500;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  opacity: 0; transform: translateY(12px);
+  transition: all 0.4s ease;
+  text-shadow: 0 0 12px rgba(255,100,130,0.4);
+}
+.mensaje-espacio.show .btn-espacio {
+  opacity: 1; transform: translateY(0);
+  transition-delay: 3.5s;
+}
+.btn-espacio:hover {
+  background: rgba(230,57,70,0.15);
+  border-color: var(--rojo);
+  box-shadow: 0 0 28px rgba(230,57,70,0.35);
+  transform: translateY(-2px);
+}
+
+/* ========== ESTRELLA ERICK ========== */
+#scene-erick { background: #000; }
+#canvas-erick {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; display: block;
+}
+.erick-star .erick-core {
+  background: radial-gradient(circle at 38% 38%,
+    #fff0f0 0%, #ff4d6d 15%, #e63946 40%, #9d0208 70%, #3d0000 100%);
+  box-shadow: 0 0 40px #ff2e4d, 0 0 80px #e63946, 0 0 130px rgba(230,57,70,0.8), 0 0 180px rgba(157,2,8,0.5);
+}
+.erick-star .erick-name { font-size: 3rem; }
+
+/* ========== EXPLOSIÓN ========== */
+#scene-explosion { background: #000; }
+#canvas-explosion {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+.shake-screen {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 50;
+}
+@keyframes screenShake {
+  0%,100% { transform: translate(0,0); }
+  10% { transform: translate(-12px,8px); }
+  20% { transform: translate(12px,-10px); }
+  30% { transform: translate(-10px,12px); }
+  40% { transform: translate(10px,-8px); }
+  50% { transform: translate(-14px,6px); }
+  60% { transform: translate(8px,-12px); }
+  70% { transform: translate(-8px,10px); }
+  80% { transform: translate(12px,-6px); }
+  90% { transform: translate(-6px,8px); }
+}
+.shake-screen.shaking {
+  animation: screenShake 0.5s ease-in-out infinite;
+}
+.dbz-flash {
+  position: fixed; inset: 0;
+  background: #fff; opacity: 0;
+  z-index: 90; pointer-events: none;
+  transition: opacity 0.1s;
+}
+.dbz-flash.active { opacity: 0.9; }
+
+/* ========== ABRAZO FINAL ========== */
+.couple.hug {
+  position: relative;
+  z-index: 15;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mensaje-espacio.show ~ .couple.hug,
+.couple.hug.show {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.couple.hug .person {
+  width: 42px; height: 90px;
+}
+.couple.hug .person .head {
+  width: 26px; height: 26px;
+}
+.couple.hug .person.girl .hair {
+  width: 32px; height: 20px;
+}
+.couple.hug .person .body {
+  width: 20px; height: 32px;
+  top: 24px;
+}
+.couple.hug .boy { margin-right: -8px; z-index: 2; }
+.couple.hug .girl { margin-left: -8px; z-index: 1; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 600px) {
+  .titulo-principal { font-size: 2.3rem; }
+  .approaching-star .star-core { width: 150px; height: 150px; }
+  .approaching-star .star-name { font-size: 2.2rem; }
+  .mensaje-espacio .linea { font-size: 1.05rem; }
+  .mensaje-espacio .linea.destacada { font-size: 1.65rem; }
+  .te-amo { font-size: 3rem; }
+}
+/* ========== VIDEOS PAREJA (abajo, chroma key verde por canvas) ========== */
+#video-stage {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  /* Videos ~850x558 (horizontal): más anchos que altos */
+  width: min(380px, 72vw);
+  height: min(250px, 34vh);
+  z-index: 40;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Videos ocultos: solo alimentan el canvas */
+.couple-vid-src {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.couple-vid-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  filter: drop-shadow(0 6px 18px rgba(230, 57, 70, 0.28));
+}
+
+.couple-vid-canvas.visible {
+  opacity: 1;
+}
+
+/* En móvil un poco más chico para no tapar textos/botones */
+@media (max-width: 600px) {
+  #video-stage {
+    width: min(300px, 88vw);
+    height: min(200px, 30vh);
+    bottom: 2px;
+  }
+}
